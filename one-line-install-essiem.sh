@@ -1,17 +1,17 @@
 #!/bin/bash
 echo "================================================"
-echo "   ESSIEM SYSTEMS - MT5 SERVER (OUR IMAGE)"
+echo "   ESSIEM SYSTEMS - MT5 SERVER"
 echo "================================================"
-echo "One-Line Installation with ESSIEM built image..."
+echo "Fast installation via Docker Hub..."
 echo ""
 
-# Install Docker and run OUR ESSIEM image
+# Install Docker and run from Docker Hub
 apt update && apt install -y curl
 curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 systemctl enable docker && systemctl start docker
-sleep 10
+sleep 5
 
-# Run OUR ESSIEM MT5 Server from Docker Hub
+# Run from Docker Hub
 docker run -d \
     --name essiem-mt5 \
     --restart unless-stopped \
@@ -27,4 +27,4 @@ echo "✅ INSTALLATION COMPLETE!"
 echo "🌐 Access: https://$IP_ADDRESS:6080/vnc.html"
 echo "🔑 Password: essiem123"
 echo ""
-echo "🚀 Using ESSIEM built image from Docker Hub!"
+echo "🚀 Using ESSIEM image from Docker Hub - Fast & reliable!"
