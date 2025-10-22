@@ -2,14 +2,22 @@
 echo "================================================"
 echo "   ESSIEM SYSTEMS - MT5 SERVER (OUR IMAGE)"
 echo "================================================"
-echo "One-Line Installation with ESSIEM built image..."
+echo "One-Line Installation with ESSIEM image"
 echo ""
 
-# Install Docker and run OUR ESSIEM image
-apt update && apt install -y curl
+apt update && apt install -y curl git
 curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 systemctl enable docker && systemctl start docker
 sleep 10
+
+# Check if our image exists, if not, clone and build it
+if ! docker image inspect essiem/mt5-vnc:latest >/dev/null 2>&1; then
+    echo "📦 Our ESSIEM image not found, building from source..."
+    cd /tmp
+    git clone https://github.com/ESSIEM1/ESSIEM_SYSTEMS-MT5-Server.git
+    cd ESSIEM_SYSTEMS-MT5-Server
+    docker build -t essiem/mt5-vnc:latest .
+fi
 
 # Run OUR ESSIEM MT5 Server
 docker run -d \
@@ -27,4 +35,3 @@ echo "✅ INSTALLATION COMPLETE!"
 echo "🌐 Access: https://$IP_ADDRESS:6080/vnc.html"
 echo "🔑 Password: essiem123"
 echo ""
-ec
