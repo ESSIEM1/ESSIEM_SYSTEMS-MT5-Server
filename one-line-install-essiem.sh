@@ -2,16 +2,17 @@
 echo "================================================"
 echo "   ESSIEM SYSTEMS - MT5 SERVER"
 echo "================================================"
-echo "Fast installation via Docker Hub..."
-echo ""
+echo "Using ESSIEM stable image - proven to work!"
 
-# Install Docker and run from Docker Hub
 apt update && apt install -y curl
 curl -fsSL https://get.docker.com -o get-docker.sh && sh get-docker.sh
 systemctl enable docker && systemctl start docker
-sleep 5
+sleep 10
 
-# Run from Docker Hub
+docker stop essiem-mt5 2>/dev/null || true
+docker rm essiem-mt5 2>/dev/null || true
+
+# Use OUR working ESSIEM image
 docker run -d \
     --name essiem-mt5 \
     --restart unless-stopped \
@@ -20,11 +21,12 @@ docker run -d \
     -v essiem-mt5-data:/home/mt5/program \
     essiem1/essiem-mt5-vnc:latest
 
-IP_ADDRESS=$(hostname -I | awk '{print $1}')
+sleep 20
 
+IP_ADDRESS=$(hostname -I | awk '{print $1}')
 echo ""
 echo "✅ INSTALLATION COMPLETE!"
-echo "🌐 Access: https://$IP_ADDRESS:6080/vnc.html"
+echo "🌐 MT5 Terminal: https://$IP_ADDRESS:6080/vnc.html"
 echo "🔑 Password: essiem123"
 echo ""
-echo "🚀 Using ESSIEM image from Docker Hub - Fast & reliable!"
+ec
